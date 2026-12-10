@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CETis 128 | Mi futuro comienza aquí</title>
+
+<style>
+    @media screen and (max-width: 768px) {
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    nav a {
+        display: block;
+        text-align: center;
+        padding: 12px;
+    }
+
+    section {
+        width: auto;
+        margin: 10px;
+        padding: 15px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    iframe {
+        max-width: 100%;
+    }
+
+    audio {
+        max-width: 100%;
+    }
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff0f5;
+    color: #54263d;
+}
+
+/* ENCABEZADO */
+header {
+    background: linear-gradient(135deg, #d96b9b, #a83e70);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 5px #76264c;
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+/* MARQUESINA VERTICAL */
+.marquesina {
+    background: #a83e70;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.marquesina span {
+    display: inline-block;
+    font-size: 25px;
+    font-weight: bold;
+    animation: reboteVertical 2s infinite ease-in-out;
+}
+
+@keyframes reboteVertical {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+/* MARQUESINA HORIZONTAL */
+.titulo-marquesina {
+    width: 100%;
+    overflow: hidden;
+    background: rgba(247, 182, 208, 0.55);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+.titulo-marquesina span {
+    display: inline-block;
+    color: #a83e70;
+    font-size: 2rem;
+    font-weight: bold;
+    white-space: nowrap;
+    animation: reboteHorizontal 3s infinite ease-in-out alternate;
+}
+
+@keyframes reboteHorizontal {
+    0% {
+        transform: translateX(-40px);
+    }
+    100% {
+        transform: translateX(40px);
+    }
+}
+
+/* MENÚ PRINCIPAL */
+nav {
+    background: #f7b6d0;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: #74264a;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 8px 12px;
+    display: inline-block;
+    transition: 0.4s;
+}
+
+nav a:hover {
+    color: white;
+    transform: scale(1.15);
+}
+
+/* MENÚ VERTICAL */
+.menu-vh {
+    position: fixed;
+    right: 10px;
+    top: 35%;
+    z-index: 200;
+    background: rgba(168, 62, 112, 0.75);
+    padding: 12px;
+    border-radius: 18px;
+    backdrop-filter: blur(5px);
+}
+
+.menu-vh a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 8px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.menu-vh a:hover {
+    background: rgba(255,255,255,0.35);
+    border-radius: 10px;
+}
+
+/* SECCIONES */
+section {
+    padding: 55px 7%;
+    text-align: center;
+    scroll-margin-top: 75px;
+}
+
+.intro {
+    max-width: 900px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+/* TRANSPARENCIA */
+.caja-transparente {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    background: rgba(217, 107, 155, 0.22);
+    border: 2px solid rgba(168, 62, 112, 0.45);
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+}
+
+/* TARJETAS DE CARRERAS */
+.carreras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.carrera {
+    background: rgba(255,255,255,0.75);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(168,62,112,0.2);
+    transition: 0.4s;
+    border: 2px solid #f7b6d0;
+}
+
+.carrera:hover {
+    transform: translateY(-10px);
+    background: rgba(247,182,208,0.65);
+}
+
+.carrera h3 {
+    color: #a83e70;
+    margin-bottom: 12px;
+}
+
+.carrera p {
+    line-height: 1.6;
+}
+
+/* GALERÍA */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 35px;
+    align-items: center;
+}
+
+.foto {
+    position: relative;
+    overflow: hidden;
+    background: #f7b6d0;
+    padding: 10px;
+    transition: 0.5s;
+}
+
+.foto img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+    opacity: 0.82;
+    transition: 0.6s;
+}
+
+.foto:hover img {
+    opacity: 1;
+    transform: scale(1.12);
+}
+
+/* TRANSPARENCIA DE IMÁGENES */
+.foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(168, 62, 112, 0.20);
+    pointer-events: none;
+    transition: 0.5s;
+}
+
+.foto:hover::after {
+    background: rgba(168, 62, 112, 0);
+}
+
+.foto p {
+    position: relative;
+    z-index: 2;
+    color: #74264a;
+    font-weight: bold;
+    padding: 12px;
+    background: rgba(255, 240, 245, 0.75);
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+/* FORMAS DIFERENTES */
+.forma1 {
+    clip-path: circle(48% at 50% 50%);
+}
+
+.forma2 {
+    clip-path: polygon(50% 0%, 100% 25%, 85% 100%, 15% 100%, 0% 25%);
+}
+
+.forma3 {
+    clip-path: inset(0 round 45px 0 45px 0);
+}
+
+.forma4 {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.forma5 {
+    clip-path: ellipse(48% 42% at 50% 50%);
+}
+
+.forma6 {
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.forma7 {
+    clip-path: polygon(0 15%, 85% 0, 100% 85%, 15% 100%);
+}
+
+.forma8 {
+    clip-path: inset(0 round 50% 0 50% 0);
+}
+
+.forma9 {
+    clip-path: polygon(50% 0%, 62% 35%, 100% 35%, 70% 58%, 82% 100%, 50% 75%, 18% 100%, 30% 58%, 0 35%, 38% 35%);
+}
+
+.forma10 {
+    clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+}
+
+/* ANIMACIONES DE FOTOS */
+.anim1 { animation: flotar 3s infinite ease-in-out; }
+.anim2 { animation: girar 6s infinite linear; }
+.anim3 { animation: pulso 2.5s infinite ease-in-out; }
+.anim4 { animation: mover 4s infinite ease-in-out; }
+.anim5 { animation: saltar 3s infinite ease-in-out; }
+.anim6 { animation: inclinacion 4s infinite ease-in-out; }
+.anim7 { animation: zoom 4s infinite alternate; }
+.anim8 { animation: balanceo 3s infinite ease-in-out; }
+.anim9 { animation: aparecer 3s infinite alternate; }
+.anim10 { animation: deslizar 4s infinite ease-in-out; }
+
+@keyframes flotar {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes girar {
+    0% { transform: rotate(0); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulso {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+@keyframes mover {
+    0%,100% { transform: translateX(0); }
+    50% { transform: translateX(12px); }
+}
+
+@keyframes saltar {
+    0%,100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-5px); }
+}
+
+@keyframes inclinacion {
+    0%,100% { transform: rotate(0); }
+    50% { transform: rotate(5deg); }
+}
+
+@keyframes zoom {
+    from { transform: scale(0.95); }
+    to { transform: scale(1.05); }
+}
+
+@keyframes balanceo {
+    0%,100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+
+@keyframes aparecer {
+    from { opacity: 0.45; }
+    to { opacity: 1; }
+}
+
+@keyframes deslizar {
+    0%,100% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+}
+
+/* VIDEO Y AUDIO */
+.multimedia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    align-items: center;
+}
+
+/* VIDEO DE YOUTUBE */
+iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(168,62,112,0.3);
+}
+multimedia {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+.multimedia .caja-transparente {
+    min-width: 0;
+    width: 100%;
+}
+
+video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    background: #000;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(168,62,112,0.3);
+}
+
+audio {
+    width: 100%;
+}
+
+/* FORMULARIO */
+form {
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 20px;
+    border: 2px solid #f7b6d0;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #d96b9b;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: rgba(255,255,255,0.8);
+}
+
+button {
+    background: #a83e70;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.4s;
+    font-size: 1rem;
+}
+
+button:hover {
+    background: #d96b9b;
+    transform: scale(1.08);
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background: #a83e70;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    nav a {
+        margin: 6px;
+        font-size: 14px;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+
+    .menu-vh {
+        right: 4px;
+        top: auto;
+        bottom: 10px;
+        padding: 6px;
+    }
+
+    .menu-vh a {
+        font-size: 11px;
+        padding: 5px;
+    }
+
+    .foto img {
+        height: 200px;
+    }
+
+    .titulo-marquesina span {
+        font-size: 1.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CETis 128</h1>
+    <p>Mi futuro comienza aquí</p>
+    <p>Educación, tecnología y oportunidades</p>
+</header>
+
+<!-- MARQUESINA VERTICAL -->
+<div class="marquesina">
+    <span>¡Bienvenidos al CETis 128! ✨ Descubre tu talento ✨</span>
+</div>
+
+<!-- MENÚ PRINCIPAL -->
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#carreras">Carreras</a>
+    <a href="#galeria">Galería</a>
+    <a href="#multimedia">Multimedia</a>
+    <a href="#formulario">Contacto</a>
+</nav>
+
+<!-- MENÚ VERTICAL -->
+<div class="menu-vh">
+    <a href="#inicio">Inicio</a>
+    <a href="#carreras">Carreras</a>
+    <a href="#galeria">Fotos</a>
+    <a href="#formulario">Contacto</a>
+</div>
+
+<!-- INICIO -->
+<section id="inicio">
+    <div class="titulo-marquesina">
+        <span>Conoce nuestro plantel</span>
+    </div>
+
+    <div class="intro">
+        <p>
+            El CETis 128 es una institución de educación media superior
+            donde los estudiantes pueden desarrollar conocimientos,
+            habilidades tecnológicas y competencias profesionales.
+        </p>
+    </div>
+
+    <div class="caja-transparente">
+        <h3>¡Prepárate para el futuro!</h3>
+        <p>
+            Estudia, aprende y descubre las oportunidades que cada
+            especialidad puede ofrecerte.
+        </p>
+    </div>
+</section>
+
+<!-- CARRERAS -->
+<section id="carreras">
+    <div class="titulo-marquesina">
+        <span>Nuestras carreras</span>
+    </div>
+
+    <div class="carreras">
+        <div class="carrera">
+            <h3>Administración de Recursos Humanos</h3>
+            <p><strong>Talento y Liderazgo</strong></p>
+            <p>Aprende sobre organización, administración y trabajo en equipo.</p>
+        </div>
+
+        <div class="carrera">
+            <h3>Comercio Internacional y Aduanas</h3>
+            <p><strong>Conexión Global</strong></p>
+            <p>Conoce el comercio, las importaciones y las exportaciones.</p>
+        </div>
+
+        <div class="carrera">
+            <h3>Construcción</h3>
+            <p><strong>Arquitectos del Futuro</strong></p>
+            <p>Descubre técnicas, materiales y proyectos de construcción.</p>
+        </div>
+
+        <div class="carrera">
+            <h3>Electrónica</h3>
+            <p><strong>Circuitos Inteligentes</strong></p>
+            <p>Explora circuitos, componentes y sistemas electrónicos.</p>
+        </div>
+
+        <div class="carrera">
+            <h3>Producción Industrial</h3>
+            <p><strong>Creadores de Innovación</strong></p>
+            <p>Aprende sobre procesos de producción y calidad industrial.</p>
+        </div>
+
+        <div class="carrera">
+            <h3>Programación</h3>
+            <p><strong>Código Creativo</strong></p>
+            <p>Desarrolla páginas web, aplicaciones y soluciones digitales.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+    <div class="titulo-marquesina">
+        <span>Galería de nuestras especialidades</span>
+    </div>
+
+    <p class="intro">
+        Conoce las actividades relacionadas con las carreras
+        que puedes estudiar.
+    </p>
+
+    <br>
+
+    <div class="galeria">
+        <div class="foto anim1">
+            <img class="forma1"
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+            alt="Programación">
+            <p>Programación</p>
+        </div>
+
+        <div class="foto anim2">
+            <img class="forma2"
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+            alt="Desarrollo tecnológico">
+            <p>Desarrollo de software</p>
+        </div>
+
+        <div class="foto anim3">
+            <img class="forma3"
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+            alt="Circuitos electrónicos">
+            <p>Electrónica</p>
+        </div>
+
+        <div class="foto anim4">
+            <img class="forma4"
+            src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80"
+            alt="Construcción">
+            <p>Construcción</p>
+        </div>
+
+        <div class="foto anim5">
+            <img class="forma5"
+            src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80"
+            alt="Planos arquitectónicos">
+            <p>Diseño y planos</p>
+        </div>
+
+        <div class="foto anim6">
+            <img class="forma6"
+            src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
+            alt="Producción industrial">
+            <p>Producción industrial</p>
+        </div>
+
+        <div class="foto anim7">
+            <img class="forma7"
+            src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80"
+            alt="Procesos industriales">
+            <p>Procesos industriales</p>
+        </div>
+
+        <div class="foto anim8">
+            <img class="forma8"
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80"
+            alt="Administración y trabajo en equipo">
+            <p>Administración</p>
+        </div>
+
+        <div class="foto anim9">
+            <img class="forma9"
+            src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=800&q=80"
+            alt="Comercio internacional">
+            <p>Comercio internacional</p>
+        </div>
+
+        <div class="foto anim10">
+            <img class="forma10"
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80"
+            alt="Estudiantes trabajando en equipo">
+            <p>Trabajo en equipo</p>
+        </div>
+    </div>
+</section>
+
+<!-- VIDEO Y AUDIO -->
+<section id="multimedia">
+    <div class="titulo-marquesina">
+        <span>Conoce más sobre nuestro plantel</span>
+    </div>
+
+    <div class="multimedia">
+        <div class="caja-transparente">
+    <h3>Video del plantel</h3>
+
+    <video controls>
+        <source src="video-cetis128.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+    </video>
+</div>
+
+        <div class="caja-transparente">
+    <h3>Audio escolar</h3>
+    <p>Escucha nuestro mensaje de bienvenida.</p>
+
+    <audio controls>
+        <source src="Video Project 1.m4a" type="audio/mp4">
+        Tu navegador no puede reproducir este audio.
+    </audio>
+</div>
+    </div>
+</section>
+
+<!-- FORMULARIO -->
+<section id="formulario">
+    <div class="titulo-marquesina">
+        <span>Formulario de contacto</span>
+    </div>
+
+    <form onsubmit="enviarFormulario(event)">
+        <input type="text" placeholder="Nombre completo" required>
+
+        <input type="email" placeholder="Correo electrónico" required>
+
+        <select required>
+            <option value="">Selecciona una carrera</option>
+            <option>Programación</option>
+            <option>Electrónica</option>
+            <option>Construcción</option>
+            <option>Administración de Recursos Humanos</option>
+            <option>Comercio Internacional y Aduanas</option>
+            <option>Producción Industrial</option>
+        </select>
+
+        <textarea rows="5" placeholder="Escribe tu mensaje"></textarea>
+
+        <button type="submit">Enviar información</button>
+
+        <p id="mensaje"></p>
+    </form>
+</section>
+
+<footer>
+    <p>CETis 128 | Mi futuro comienza aquí</p>
+    <p>Proyecto escolar realizado en HTML y CSS</p>
+</footer>
+
+<script>
+function enviarFormulario(event) {
+    event.preventDefault();
+
+    document.getElementById("mensaje").textContent =
+        "¡Gracias por tu interés en nuestras carreras!";
+
+    document.getElementById("mensaje").style.color = "#a83e70";
+    document.getElementById("mensaje").style.marginTop = "15px";
+}
+</script>
+
+</body>
+</html>
